@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notas Financeiras</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>📝 Controle Financeiro</h1>
+        <p class="subtitle">Organize sua renda, gastos e projeção de investimentos.</p>
+      </div>
+      <div class="actions">
+        <button id="btnExemplo" class="btn-secondary">Carregar exemplo</button>
+        <button id="btnLimpar" class="btn-secondary danger">Limpar</button>
+      </div>
+    </header>
+
+    <section class="grid-inputs">
+
+      <!-- renda e investimento -->
+
+      <div class="card">
+        <h2>Entradas e Investimento</h2>
+        <div class="field">
+          <label for="salario">Salário líquido (R$)</label>
+          <input type="number" id="salario" min="0" step="0.01" placeholder="Ex: 3500" />
+        </div>
+        <div class="field">
+          <label for="rendaExtra">Renda extra (R$)</label>
+          <input type="number" id="rendaExtra" min="0" step="0.01" placeholder="Ex: 500" />
+        </div>
+        <div class="field">
+          <label for="investimento">Investimento mensal (R$)</label>
+          <input type="number" id="investimento" min="0" step="0.01" placeholder="Ex: 600" />
+        </div>
+        <div class="field">
+          <label for="taxaAnual">Rendimento anual estimado (%)</label>
+          <input type="number" id="taxaAnual" min="0" step="0.1" value="10" />
+        </div>
+      </div>
+
+      <!-- essenciais -->
+
+      <div class="card">
+        <h2>Gastos Essenciais</h2>
+        <div class="add-row">
+          <input type="text" id="essencialNome" placeholder="Ex: Aluguel, Mercado..." />
+          <input type="number" id="essencialValor" min="0" step="0.01" placeholder="R$" />
+          <button id="btnAddEssencial" class="btn-accent">+</button>
+        </div>
+        <ul id="listaEssenciais" class="expense-list"></ul>
+        <div class="subtotal">Total essencial: <strong id="totalEssencial">R$ 0,00</strong></div>
+      </div>
+
+      <!-- não essenciais -->
+
+      <div class="card">
+        <h2>Gastos Não Essenciais</h2>
+        <div class="add-row">
+          <input type="text" id="naoEssencialNome" placeholder="Ex: Delivery, Streaming..." />
+          <input type="number" id="naoEssencialValor" min="0" step="0.01" placeholder="R$" />
+          <button id="btnAddNaoEssencial" class="btn-accent">+</button>
+        </div>
+        <ul id="listaNaoEssenciais" class="expense-list"></ul>
+        <div class="subtotal">Total não essencial: <strong id="totalNaoEssencial">R$ 0,00</strong></div>
+      </div>
+    </section>
+
+    <!-- resumo -->
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <span>Renda Total</span>
+        <strong id="resumoRenda">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span>Total de Gastos</span>
+        <strong id="resumoGastos">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span>Investido / mês</span>
+        <strong id="resumoInvestido">R$ 0,00</strong>
+      </div>
+      <div class="summary-card highlight">
+        <span>Sobra no mês</span>
+        <strong id="resumoSobra">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <!-- gráficos -->
+
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Para onde vai seu dinheiro?</h2>
+        <canvas id="graficoDistribuicao"></canvas>
+      </div>
+      <div class="card">
+        <div class="chart-header">
+          <h2>Projeção de Investimentos</h2>
+          <div class="years-control">
+            <label for="anosProjecao">Anos (n):</label>
+            <input type="number" id="anosProjecao" min="1" max="50" value="5" />
+          </div>
+        </div>
+        <canvas id="graficoProjecao"></canvas>
+      </div>
+    </section>
+
+    <!-- projeção -->
+
+    <section class="card">
+      <h2>Evolução estimada (com juros compostos)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Prazo</th>
+              <th>Total Aportado</th>
+              <th>Rendimento</th>
+              <th>Total Acumulado</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProjecao"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
